@@ -112,13 +112,27 @@ Some user agents have implemented borders on inlines containing blocks in other 
 
 这些匿名行内盒从他们的父块级盒继承可继承属性。不可继承的属性使用它们的默认值。在这个例子中，匿名行内盒的颜色继承自P，但背景是透明的。
 
-空白内容将
+空白内容将根据“white-space”的属性值依次被折叠而不会生成任何匿名行内盒。
+
+如果清楚了匿名盒类型的意义，在规范中可以简单地将匿名行内盒和匿名块盒称为匿名盒。
+
+在格式化table中将会有更多类型的匿名盒出现。
 
 ### 9.2.3 run-in boxes
-
-
+[该节的存在是为了使章节号和之前的草案一致。“`display：run-in`”现在定义在CSS3中（详见css基本盒模型）。]
 
 ### 9.2.4 “display”属性
+“display”
+value: inline|block|list-item|inline-block|table|inline-table|table-row-group|table-header-group|table-footer-group|table-row|table-column-group|table-column|table-cell|table-caption|none|inherit
+initial: inline
+applies to: all elements
+inherited: no
+percentages: N/A
+media: all
+computed value: see text
+
+这个属性的值含义如下：
+block
 
 
 
