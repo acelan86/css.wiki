@@ -89,19 +89,30 @@ P元素包含一个匿名文本片段（C1），后面跟随着一个块级元�
 
 在生成了匿名块盒的元素上设置的属性作用于这些匿名块盒与内容。例如，在上面的例子中，如果给P元素设置border，border将围在C1（结尾的线是开的）和C2（起始的线是开的）周围。<sup>1</sup>
 
-> 译注：见example2.html的运行结果
+> 译注1：见example2.html的运行结果
 
-有些用户代理
+Some user agents have implemented borders on inlines containing blocks in other ways, e.g., by wrapping such nested blocks inside "anonymous line boxes" and thus drawing inline borders around such boxes. As CSS1 and CSS2 did not define this behavior, CSS1-only and CSS2-only user agents may implement this alternative model and still claim conformance to this part of CSS 2.1. This does not apply to UAs developed after this specification was released.
 
-
+当解决百分比值时匿名块盒将被忽略而使用下面的作为参考：最接近的非匿名祖先盒将被用来替代这个匿名块盒。例如，如果上面那个例子中，DIV的匿名块盒的儿子节点需要知道它的包含块的高度以用于解决百分比高度问题，那么它将使用DIV形成的那个包含块的高度，而不是匿名块盒的高度。
 
 ### 9.2.2 行内级元素（inline-level elements）和行内盒（inline boxes）
+`行内级元素`是指源文档中不为内容生成新块的那些元素；内容被分配在多行（例如，一个段落中的强调部分，行内图片等等）。下面的“display”值将元素变成行内级：“inline”，“inline-table”，和“inline-block”。行内级元素生成行内级盒，这些盒处于一个行内格式化上下文中。
 
-
+`行内盒`是指它是行内级的并且它的内容处于它的包含行内格式化上下文中。一个“display”值为“inline”的‘non-replaced’元素生成一个行内盒。不是行内盒的行内级盒（例如replaced行内级元素，inline-block元素盒inline-table元素）被称为原子行内级盒因为它们以一个简单的不透明盒方式参与它们的行内格式化上下文。
 
 ####　9.2.1.1 匿名行内盒（anonymous inline boxes）
+直接包含在一个块容器元素（不是一个行内元素）的文本必须被当作一个匿名行内元素。
 
+像下面这样的一段html标记文档：
+```html
+<p>some <em>emphasized</em> text</p>
+```
+`<p>`生成一个块盒，内部包含了一些行内盒。
+包含“emphasized”文本的盒子是一个通过行内元素（`<em>`）生成的行内盒，而其他的盒子（“some”和“text”）是通过块级元素（`<p>`）生成的行内盒，因为它们没有一个相关联的行内级元素。
 
+这些匿名行内盒从他们的父块级盒继承可继承属性。不可继承的属性使用它们的默认值。在这个例子中，匿名行内盒的颜色继承自P，但背景是透明的。
+
+空白内容将
 
 ### 9.2.3 run-in boxes
 
