@@ -272,11 +272,16 @@ div.a8 { position: relative; direction: ltr; left: -1em; right: auto }
 div.a8 { position: relative; direction: ltr; left: auto; right: 1em }
 div.a8 { position: relative; direction: ltr; left: -1em; right: 5em }
 ```
+“top”和“bottom”属性向上或向下移动相对定位元素而不改变它们的大小。“top”把盒子向下移动而“bottom”把盒子向上移动。since boxes are not split or stretched as a result of "top" or "bottom", 使用的值永远是：top=-bottom。
 
+如果两个值都是“auto”，它们使用的值都是“0”。如果其中有一个是“auto”，它将变成另外一个的负值。如果两个都不是“auto”， “bottom”被忽略（例如，“bottom”所使用的值是“top”的值的负数）。
 
+> Note. Dynamic movement of relatively positioned boxes can produce animation effects in scripting environments (see also the 'visibility' property). Although relative positioning may be used as a form of superscripting and subscripting, the line height is not automatically adjusted to take the positioning into consideration. See the description of line height calculations for more information.
+
+相对定位的例子在本章正常流，浮动和绝对定位的比较中提供。
 
 ## 9.5 浮动
-浮动是指一个盒在当前行中被换到左边或者右边。浮动最有意思的特点是内容将沿着它的边缘流动（或者通过“clear”属性阻止它们这么做）。内容从一个左浮盒的右边往下或者从一个右浮盒的左边往下流动。下面是对浮动定位方式盒内容流动的介绍；“float”属性的描述给出了精确的控制浮动行为的规则。
+浮动是指一个盒在当前行中被换到左边或者右边。浮动最有意思的特点是内容将沿着它的边缘流动（或者可以通过“clear”属性阻止它们这么做）。内容从一个左浮盒的右边往下或者从一个右浮盒的左边往下流动。下面是对浮动定位方式盒内容流动的介绍；“float”属性的描述给出了精确的控制浮动行为的规则。
 
 一个浮动盒被变换到左边或者右边知道它的外边缘接触到包含盒的边缘或者他的外边缘接触到另外一个浮动元素。如果在一个line box中，浮动盒的外顶部和当前line box的顶部对齐。
 
@@ -292,6 +297,72 @@ Since a float is not in the flow, non-positioned block boxes created before and 
 4. 在浮动元素margin边缘的底部的上面。（above）。
 
 >*注意：这里意味着0高度或者负高度的float元素不会缩短line box。
+
+如果一个缩短line box太小以至于无法包含任何内容，那么line box将被向下移动（它的宽度将被重新计算）直到某个内容合适或者不在存在浮动元素。任何这个浮动盒之前，在当前行的内容将被在同一行重新流动，在浮动元素的另一边。换句话说，如果行内级盒被放置在一个左浮的盒子之前的行中is encountered that fits在剩下的line box空间，这个左浮元素被防止在那行中，与line box的顶部对齐，然后该行中这个先前的行内级盒将
+相应的移动到浮动元素的右边（这个右边是左浮元素的另外一边），对于rtl和右浮元素亦是如此。
+
+table的border box，块级replaced元素，或者建立了一个新的块格式化上下文的正常流中的元素（例如拥有除了“visible”的值外的值的“overflow”属性的元素） must not overlap the margin box of any floats in the same block formatting context as the element itself。If necessary, implementations should clear the said element by placing it below any preceding floats, but may place it adjacent to such floats if there is sufficient space. They may even make the border box of said element narrower than defined by section 10.3.3. CSS2 does not define when a UA may put said element next to the float or by how much said element may become narrower。
+
+*例子*。在下面的文档片段中，包含块太窄以至于无法包含和浮动元素相邻的内容，因此内容被移动到浮动元素的下面，它在line box中的对齐取决于`text-align`属性。
+
+```css
+p { width: 10em; border: solid aqua; }
+span { float: left; width: 5em; height: 5em; border: solid blue; }
+...
+<p>
+  <span> </span>
+  Supercalifragilisticexpialidocious
+</p>
+```
+
+这个片段看起来像这样：
+
+![浮动](http://www.w3.org/TR/CSS21/images/supercal.png)
+
+多个浮动元素是紧邻的，而且这个模型也应用于相同行中的紧邻的浮动元素。
+
+下面的规则通过class=“icon”将所有的img盒浮动到左边（并且设置margin为0）：
+
+```css
+img.icon { 
+  float: left;
+  margin-left: 0;
+}
+```
+
+思考洗面的HTML源代码和样式表：
+
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Float example</TITLE>
+    <STYLE type="text/css">
+      IMG { float: left }
+      BODY, P, IMG { margin: 2em }
+    </STYLE>
+  </HEAD>
+  <BODY>
+    <P><IMG src=img.png alt="This image will illustrate floats">
+       Some sample text that has no other...
+  </BODY>
+</HTML>
+```
+
+IMG盒被浮动到左边。随后的内容被格式化到浮动元素的右边，从与浮动元素相同的行开始。由于浮动元素的存在，浮动右边的line box太短，但取得它们的“normal”宽度（P元素建立的包含块的宽度）在浮动后。这个文档可能被像下面那样格式：
+
+![浮动](http://www.w3.org/TR/CSS21/images/floateg.png)
+
+如果文档是下面这样，格式化将会很精确的一致：
+
+```html
+<BODY>
+  <P>Some sample text 
+  <IMG src=img.png alt="This image will illustrate floats">
+           that has no other...
+</BODY>
+```
+
 
 ### 9.5.1 定位浮动元素：“float”属性
 
