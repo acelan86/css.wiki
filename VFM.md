@@ -208,20 +208,50 @@ p元素生成一个块盒包含了5个行内盒，三个时匿名的：
 
 如果不是，行内盒将被分割并分发到多个line box中。之前的那个段落可能会被分成下面这样：
 
-<div style="width:300px">
+<div style="width:240px">
     <p>several <em>emphasized words</em> appear <strong>in this</strong> sentence, dear.</p>
 </div>
 
 或者这样
-<div style="width:200px">
+<div style="width:140px">
     <p>several <em>emphasized words</em> appear <strong>in this</strong> sentence, dear.</p>
 </div>
-在前面那个例子中，EM盒子被分割成两个EM盒子（称作“split1”和“split2”）.margins，borders，padding，或者text-decorations不可见在split1之后和split2之前
+
+在前面那个例子中，EM盒子被分割成两个EM盒子（称作“split1”和“split2”）.margins，borders，padding，或者text-decorations不可见在split1之后和split2之前。
+
+考虑下面的例子：
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Example of inline flow on several lines</TITLE>
+    <STYLE type="text/css">
+      EM {
+        padding: 2px; 
+        margin: 1em;
+        border-width: medium;
+        border-style: dashed;
+        line-height: 2.4em;
+      }
+    </STYLE>
+  </HEAD>
+  <BODY>
+    <P>Several <EM>emphasized words</EM> appear here.</P>
+  </BODY>
+</HTML>
+```
+
+依赖p的宽度，盒子将按照下面的方式分配：
+
+* margin被插入在“emphasized”的前面和“words”的后面。
+* padding被插入在“emphasized”的前面，上面，下面和“words”的后面，上面和下面。虚线被渲染在每一个情况的三边上。
+
+> 译注：见example3.html，缩小浏览器窗口大小再看看？
 
 ### 9.4.3 相对定位
+当一个盒子根据正常流或者浮动布局的时候，它可能相对于这个位置被改变。称为相对定位。用这种方法偏移一个盒子（B1）对盒子（B2）没有影响，如下：当如果B1没有偏移且在B1被赋予偏移量之后B2没有被重新定位。这表明相对定位可能导致盒子重叠。尽管如此，如果相对定位造成一个“overflow：auto”或者“overflow：scroll”的盒子溢出，用户代理必须允许用户访问这个内容（在它的偏移位置），也就是，通过创建滚动条，可能会影响布局。 
 
-
-
+相对定位的盒子保持他的正常流的大小，包含断行和空白
 
 ## 9.5 浮动
 浮动是指一个盒在当前行中被换到左边或者右边。浮动最有意思的特点是内容将沿着它的边缘流动（或者通过“clear”属性阻止它们这么做）。内容从一个左浮盒的右边往下或者从一个右浮盒的左边往下流动。下面是对浮动定位方式盒内容流动的介绍；“float”属性的描述给出了精确的控制浮动行为的规则。
