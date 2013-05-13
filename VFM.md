@@ -49,8 +49,8 @@
 文档中这样的代码：
 ```html
 <div>
-some text
-<p>more test
+    some text
+    <p>more test
 </div>
 ```
 （并且假设div和p都有属性“display：block”），div看起来有行内内容跟块内容。为了把定义格式化变得简单，我们假设这里存在一个匿名块盒包围“some text”。
