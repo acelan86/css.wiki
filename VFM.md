@@ -156,25 +156,25 @@ block
 
 
 ## 9.4 正常流（normal flow）
-在正常流中的盒属于一个格式上下文（formatting context），可能是块或者行内，但不能两者都是。块级盒参与一个块格式化上下文（block formatting context）。行内盒参与一个行内格式化上下文（inline formatting context）。
+在正常流中的盒属于一个格式上下文（formatting context），可能是块或者行内，但不能两者都是。块级盒处于一个块格式化上下文（block formatting context）中。行内盒处于一个行内格式化上下文（inline formatting context）中。
 
 ### 9.4.1 块格式化上下文（block formatting context）
-浮动，绝对定位元素，不是块盒的块容器（例如inline-blocks, table-cells和table-captions）和包含除了“visible”以外值的“overflow”属性的块盒（除非当这个值被传播到视窗）会为它们的内容建立一个新的块格式化上下文。
+浮动，绝对定位元素，不是块盒的块容器（例如inline-blocks, table-cells和table-captions）和拥有除了“visible”以外值的“overflow”属性的块盒（除非当这个值被传播到视窗）会为它们的内容建立一个新的块格式化上下文。
 
 在一个块格式化上下文中，盒从包含块顶部开始，按垂直方向一个接一个进行布局。两个相邻兄弟盒之间的垂直距离由“margin”属性决定。在块格式化上下文中紧邻的块级盒之间的垂直margin会折叠。
 
-在一个块格式化上下文中，每个盒的左外边缘和包含块的左边缘对齐（在从右到左的格式中，右边缘对齐）。这甚至对于浮动元素也是正确的（尽管由于浮动a box’s line boxes会收缩），除非这个盒子建立一个新的块格式化上下文（in which case the box itself may due to the floats）。
+在一个块格式化上下文中，每个盒的左外边缘和包含块的左边缘对齐（在从右到左的格式中，右边缘对齐）。这甚至对于浮动元素也是正确的（尽管由于浮动，盒子的line boxe会收缩），除非这个盒子建立一个新的块格式化上下文（在这种情况下由于浮动元素的原因盒子会变得很窄）。
 
-
+For information about page breaks in paged media, please consult the section on allowed page breaks.
 
 ### 9.4.2 行内格式化上下文（inline formatting context）
-在一个行内格式化上下文中，盒从包含块的顶部开始，按水平方向一个接一个进行布局。水平方向的margin，borders和padding被展现在这些盒之间。盒可以在垂直方向上按照不同的方式对齐：按照它们的底部或者顶部对齐，或者按照他们内部的文本基线（baseline）对齐。包含这些构成一条线的盒子的矩形区域称为line box。
+在一个行内格式化上下文中，盒从包含块的顶部开始，按水平方向一个接一个进行布局。水平方向的margin，borders和padding被展现在这些盒之间。盒可以在垂直方向上按照不同的方式对齐：按照它们的底部或者顶部对齐，或者按照他们内部的文本基线（baseline）对齐。包含这些构成一条线的盒子的矩形区域称为`line box`。
 
 line box的宽度取决于包含块和浮动的存在。line box的高度取决于本章行高的计算中给出的规则。
 
-一个line box对于它包含的所有盒总是足够高的。可是，它也可能高于它包含的盒中最高的那个（如果，举个例子，boxes are aligned so that baseline up）。当一个盒B的高度小于包含它的line box的高度时，B在这个line box中的垂直方向对齐方式取决于“vertical-align”属性。当几个行内级盒无法在一个line box中处于一个水平线时，它们被分发给两个或者更多的垂直栈（vertically-stacked）的line box。也就是说，一个段落时line box的一个垂直栈（vertical stack）。line box被紧密的堆叠（除非特别声明）但永远不会重叠。
+一个line box对于它包含的所有盒总是足够高的。可是，它也可能高于它包含的盒中最高的那个（如果，举个例子，boxes are aligned so that baseline up）。当一个盒B的高度小于包含它的line box的高度时，B在这个line box中的垂直方向对齐方式取决于“vertical-align”属性。当几个行内级盒无法在一个line box中处于一个水平线时，它们被分发给两个或者更多的垂直堆叠（vertically-stacked）的line box。也就是说，一个段落是line box的一个垂直栈（vertical stack）。line box被紧密的堆叠（除非特别声明）但永远不会重叠。
 
-总的来说，一个line box的左边缘和它的包含块的左边缘对齐而且它的右边缘和包含块的右边缘对齐。但是，浮动的盒会在包含盒的边缘和line box的边缘之间。也就是说，虽然在一个相同行内格式话上下文中的line box普遍拥有相同的宽度（包含盒的宽度），但是由于浮动元素导致水平方向的可用空间的减少，它们可能在宽度方面有差异。在同一个行内格式化上下文中的line box普遍在高度上面有差异（例如，当其他元素只包含文本而有一个元素包含一个高的图片时）。
+总的来说，一个line box的左边缘和它的包含块的左边缘对齐而且它的右边缘和包含块的右边缘对齐。但是，浮动的盒会在包含盒的边缘和line box的边缘之间。也就是说，虽然在一个相同行内格式化上下文中的line box普遍拥有相同的宽度（包含盒的宽度），但是由于浮动元素导致水平方向的可用空间的减少，它们可能在宽度方面有差异。在同一个行内格式化上下文中的line box普遍在高度上面有差异（例如，当其他元素只包含文本而有一个元素包含一个高的图片时）。
 
 当在一行中的所有行内级盒的宽度和比包含他们的line box小时，它们在line box中的水平位置的分配方式取决于“text-align”属性。如果这个属性的值是“justify”，用户代理尽可能将拉伸行内盒中的单词和空白（但inline-table和inline-block盒不会）。
 
@@ -184,9 +184,39 @@ line box的宽度取决于包含块和浮动的存在。line box的高度取决�
 
 由于双向文本处理方式（bidirectional text processing），相同line box中的行内盒也可能被分割成多个盒。
 
-xxxxx
+line box被按需创建用于保持行内级内容在一个行内格式化上下文中。不包含文本，不包含加工过的空白，不包含非0 margin， borders的行内元素，和不包含其他流内内容（如图片，inline-block元素或者inline table），还有不是已一个加工过的新行结尾的line box，在用于决定它们内部元素的位置的目的下必须作为一个0高度的line box处理，并且在其他目的下必须当作不存在处理。
 
+这里有一个解释行内盒的例子。下面段落（通过HTML块级元素P创建）包含了匿名文本分散在EM元素和STRONG元素之间。
 
+```html
+<p>several <em>emphasized words</em> appear 
+<strong>in this</strong> sentence, dear.</p>
+```
+p元素生成一个块盒包含了5个行内盒，三个时匿名的：
+
+* 匿名的：“several”
+* EM：“emphasized words”
+* 匿名的：“appear”
+* STRONG：“in this”
+* 匿名的：“sentence，dear”
+
+格式化这个段落，用户代理将这5个盒子流入line box。在这个例子中，P元素为line box建立一个包含块。如果这个包含块足够宽，所有的行内盒将放置在一个line box中。像下面这样：
+
+<div style="width:1000px">
+    <p>several <em>emphasized words</em> appear <strong>in this</strong> sentence, dear.</p>
+</div>
+
+如果不是，行内盒将被分割并分发到多个line box中。之前的那个段落可能会被分成下面这样：
+
+<div style="width:300px">
+    <p>several <em>emphasized words</em> appear <strong>in this</strong> sentence, dear.</p>
+</div>
+
+或者这样
+<div style="width:200px">
+    <p>several <em>emphasized words</em> appear <strong>in this</strong> sentence, dear.</p>
+</div>
+在前面那个例子中，EM盒子被分割成两个EM盒子（称作“split1”和“split2”）.margins，borders，padding，或者text-decorations不可见在split1之后和split2之前
 
 ### 9.4.3 相对定位
 
