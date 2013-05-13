@@ -243,6 +243,8 @@ p元素生成一个块盒包含了5个行内盒，三个时匿名的：
 
 依赖p的宽度，盒子将按照下面的方式分配：
 
+![匿名行内盒](http://www.w3.org/TR/CSS21/images/inline-layout.png)
+
 * margin被插入在“emphasized”的前面和“words”的后面。
 * padding被插入在“emphasized”的前面，上面，下面和“words”的后面，上面和下面。虚线被渲染在每一个情况的三边上。
 
@@ -251,7 +253,27 @@ p元素生成一个块盒包含了5个行内盒，三个时匿名的：
 ### 9.4.3 相对定位
 当一个盒子根据正常流或者浮动布局的时候，它可能相对于这个位置被改变。称为相对定位。用这种方法偏移一个盒子（B1）对盒子（B2）没有影响，如下：当如果B1没有偏移且在B1被赋予偏移量之后B2没有被重新定位。这表明相对定位可能导致盒子重叠。尽管如此，如果相对定位造成一个“overflow：auto”或者“overflow：scroll”的盒子溢出，用户代理必须允许用户访问这个内容（在它的偏移位置），也就是，通过创建滚动条，可能会影响布局。 
 
-相对定位的盒子保持他的正常流的大小，包含断行和空白
+相对定位的盒子保持他的正常流的大小，包括为它保留的原始断行和空白。包含块这个章节说明了何时一个相对定位盒子会建立一个新的包含块。
+
+对于相对定位的元素，“left”和“right”水平移动盒子，而不改变他们的大小。“left”将盒子往右移动而“right”将它们往左移动。Since boxes are not split or stretched as a result of "left" or "right"，被用到的值永远是：left=-right。
+
+如果“left”和“right”的值都是“auto”（它们的默认值），使用的值是“0”（例如，盒子保持在它原有的位置）。
+
+如果“left”是“auto”，它使用的值是“right”的负数（例如，盒子移动到左边“right”的值的地方）。
+
+如果“right”是“auto”，它使用的值是“left”的负数。
+
+如果“left”和“right”的值都不是“auto”，位置超出约束，而它们中的某一个会被忽略。如果包含块的“direction”属性值是“ltr”，“left”的值胜出而“right”的值将变成负的“left”的值。如果包含块的“direction”属性值是“rtl”，“right”的值胜出而“left”的值被忽略。
+
+*例子*。下面的三个规则是等价的：
+
+```css
+div.a8 { position: relative; direction: ltr; left: -1em; right: auto }
+div.a8 { position: relative; direction: ltr; left: auto; right: 1em }
+div.a8 { position: relative; direction: ltr; left: -1em; right: 5em }
+```
+
+
 
 ## 9.5 浮动
 浮动是指一个盒在当前行中被换到左边或者右边。浮动最有意思的特点是内容将沿着它的边缘流动（或者通过“clear”属性阻止它们这么做）。内容从一个左浮盒的右边往下或者从一个右浮盒的左边往下流动。下面是对浮动定位方式盒内容流动的介绍；“float”属性的描述给出了精确的控制浮动行为的规则。
