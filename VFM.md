@@ -59,7 +59,30 @@
 ![匿名盒](http://www.w3.org/TR/CSS21/images/anon-block.png "图中展示了三个盒子，其中有一个时上文说到的匿名盒子")
 
 换句话说：如果一个块容器（盒）（就像上面div生成的那个）内部有一个块级盒（就像上面的P），那么我们强制它的内部必须只能有块级盒。
-当一个行内盒包含一个流内的块级盒时，该行内盒（和它的行内祖先）
+
+当一个行内盒包含一个流内的块级盒时，该行内盒（和与它在同一个line box的它的行内祖先）将折断环绕这个块级盒（和任何连续的或者被重复的空白和/或流外元素分开的块级兄弟结点），将行内盒分隔成两个盒子（即使盒子这两个盒子有一边是空的），每一边都是一个块级盒<sup>1</sup>。在分割处前后的所有line box都被匿名块盒围住，而行内盒中的块级盒变成这些匿名块盒的兄弟节点。当这样一个行内盒被相对定位方式影响时，任何的变化结果也会影响包含在这个行内盒中的块级盒。
+
+下面展示的例子应用了这个模型：
+```css
+p{ display: inline }
+span{ display:block }
+```
+使用上面css的文档如下：
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+    <HEAD>
+        <TITLE>Anonymous text interrupted by a block</TITLE>
+    </HEAD>
+    <BODY>
+        <P>
+            This is anonymous text before the SPAN.
+            <SPAN>This is the content of SPAN.</SPAN>
+            This is anonymous text after the SPAN.
+        </P>
+    </BODY>
+```
+
+> 译注1：这里怎么理解？
 
 ### 9.2.2 行内级元素（inline-level elements）和行内盒（inline boxes）
 
