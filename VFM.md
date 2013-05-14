@@ -370,9 +370,8 @@ IMG盒被浮动到左边。随后的内容被格式化到浮动元素的右边�
            that has no other...
 </BODY>
 ```
-because the content to the left of the float is displaced by the float and reflowed down its right side.
 因为浮动元素左边的内容沿着浮动元素显示并且从它的右边重新向下流动。
-As stated in section 8.3.1, the margins of floating boxes never collapse with margins of adjacent boxes. Thus, in the previous example, vertical margins do not collapse between the P box and the floated IMG box.
+
 就像8.3.1节描述的那样，浮动盒子的margin不会和相邻的盒子的margin折叠。也就是说，在前面的这个例子中，浮动的img盒子跟p盒子之间的margin不会折叠。
 
 浮动元素的内容被堆积就像浮动元素生成了新的堆叠上下文（`stacking contexts`），除了那些定位和确实创建了堆叠上下文参与了浮动元素的福元素的堆叠上下文的元素。正常流中浮动元素能够覆盖其他盒（例如，当一个拥有负margin的正常流的盒子与一个浮动元素紧邻时）。当这种情况发生时，浮动元素被渲染在非定位的流内块的前面，但在流内的行内元素后面。
@@ -465,72 +464,93 @@ p{clear: left}
 
 *“clear”*
 >Value:  	`none` | `left` | `right` | `both` | `inherit`
+
 >Initial:  	`none`
+
 >Applies to:  	block-level elements
+
 >Inherited:  	no
+
 >Percentages:  	N/A
+
 >Media:  	visual
+
 >Computed value:  	as specified
 
-This property indicates which sides of an element's box(es) may not be adjacent to an earlier floating box. The 'clear' property does not consider floats inside the element itself or in other block formatting contexts.
+这个属性指明了一个元素的盒子的边不和更早的浮动盒子相邻。“`clear`”属性不考虑在元素自身内部或者在其它块格式化上下文中的浮动元素。
 
-Values have the following meanings when applied to non-floating block-level boxes:
+当将下面的值应用于非浮动块级盒的时候它们的含义如下：
 
-left
-Requires that the top border edge of the box be below the bottom outer edge of any left-floating boxes that resulted from elements earlier in the source document.
-right
-Requires that the top border edge of the box be below the bottom outer edge of any right-floating boxes that resulted from elements earlier in the source document.
-both
-Requires that the top border edge of the box be below the bottom outer edge of any right-floating and left-floating boxes that resulted from elements earlier in the source document.
-none
-No constraint on the box's position with respect to floats.
-Values other than 'none' potentially introduce clearance. Clearance inhibits margin collapsing and acts as spacing above the margin-top of an element. It is used to push the element vertically past the float.
+`left`
+要求盒子的上边框边缘在任何源文档中比这个盒子早的元素引起的左浮盒的外底部边缘的下面。
 
-Computing the clearance of an element on which 'clear' is set is done by first determining the hypothetical position of the element's top border edge. This position is where the actual top border edge would have been if the element's 'clear' property had been 'none'.
+`right`
+要求盒子的上边框边缘在任何源文档中比这个盒子早的元素引起的右浮盒的外底部边缘的下面。
 
-If this hypothetical position of the element's top border edge is not past the relevant floats, then clearance is introduced, and margins collapse according to the rules in 8.3.1.
+`both`
+要求盒子的上边框边缘在任何原文档中比这个盒子早的元素引起的左浮或者右浮盒子的外底部边缘下面。
 
-Then the amount of clearance is set to the greater of:
+`none`
+对盒子与浮动元素相关的位置没有做约束。
 
-The amount necessary to place the border edge of the block even with the bottom outer edge of the lowest float that is to be cleared.
-The amount necessary to place the top border edge of the block at its hypothetical position.
-Alternatively, clearance is set exactly to the amount necessary to place the border edge of the block even with the bottom outer edge of the lowest float that is to be cleared.
+除“none”外的值潜在的引入了间隙。间隙阻止margin折叠并且承担了一个元素的上margin上面的空间的角色。它被用来垂直推动元素超过浮动元素。
 
-Note: Both behaviors are allowed pending evaluation of their compatibility with existing Web content. A future CSS specification will require either one or the other.
+一个“clear”元素被设置的间隙最先可以通过首先测量元素上边框边缘的假定位置，即元素的“clear”属性被设置为“none”时的上外边框边缘来计算。
 
+如果这个元素的上边框边缘的这个假定位置没有超过相关的浮动元素，那么间隙被引入，而且margin折叠依据8.3.1的规则实行。
+
+然后间隙的大小被设置成下面描述中最大的那个：
+
+这个总和必须至少将被清除的最低的那个浮动元素的外底部边缘作为盒子的边框边缘。
+
+这个总和必须把块上边框边缘放在它的假定位置中。
+
+作为一种选择，间隙精确的被设置到总合必须放置块的边框边缘至少和被清除的最低的哪个浮动元素的外底部边缘。
+
+>注意：两种行为都允许它们和存在的web内容通用的未定的评估值。未来的CSS规范将要求是其中的一种或者另外一种。
+
+>注意：间隙可以是负值或者0。
 Note: The clearance can be negative or zero.
 
-Example 1. Assume (for the sake of simplicity), that we have just three boxes, in this order: block B1 with a bottom margin of M1 (B1 has no children and no padding or border), floating block F with a height H, and block B2 with a top margin of M2 (no padding or border, no children). B2 has 'clear' set to 'both'. We also assume B2 is not empty.
+*例子1*。假设（为了简单），我们只有三个盒子，按这个顺序：块B1拥有底部margin M1（B1没有子节点并且没有padding或者border），浮动块F拥有一个高度H，块B2拥有一个顶部margin M2（没有padding或者border，没有子节点）。B2有“clear”的值为“both”。我们也假设B2不是空的。
 
-Without considering the 'clear' property on B2, we have the situation in the diagram below. The margins of B1 and B2 collapse. Let's say the bottom border edge of B1 is at y = 0, then the top of F is at y = M1, the top border edge of B2 is at y = max(M1,M2), and the bottom of F is at y = M1 + H.
+不考虑在B2上的“clear”属性，我们有下面图形所示的情况。B1的margin和B2的margin折叠。假设B1的底边框边缘的位置是y = 0，那么F的顶部在y = M1处，B2的上边框边缘在y = max(M1, M2)处，而F的底部在y=M1 + H处。
 
 ![clear属性](http://www.w3.org/TR/CSS21/images/clearance.png)
 
-We also assume that B2 is not below F, i.e., we are in the situation described in the spec where we need to add clearance. That means:
+我们再假设B2的位置不在F的下面。例如，我们存在一个情形描述我们必须添加间隙。意思是：
+```js
+max(M1, M2) < M1 + H
+```
+我们需要计算间隙C两次，C1跟C2，并且保持两个中较大的那个：C = max(C1, C2)。
 
-max(M1,M2) < M1 + H
+第一次是把B2的顶部放到F的底部。例如，在y = M1 + H的地方。就是说，因为它们之间的间隙，margin不再折叠：
+```js
+F的底部 = B2的上边框边缘 ⇔
+M1 + H = M1 + C1 + M2 ⇔
+C1     = M1 + H - M1 - M2 = H - M2
+```
 
-We need to compute clearance C twice, C1 and C2, and keep the greater of the two: C = max(C1,C2). The first way is to put the top of B2 flush with the bottom of F, i.e., at y = M1 + H. That means, because the margins no longer collapse with a clearance between them:
+第二次计算是保持B2的顶部在它所在的地方，例如，在y = max(M1, M2)处。意思是：
+```js
+max(M1, M2)	= M1 + C2 + M2	⇔
+C2	        = max(M1, M2) - M1 - M2
+```
+我们假设max(M1, M2) < M1 + H, 说明
 
-bottom of F	= top border edge of B2	⇔
-M1 + H	= M1 + C1 + M2	⇔
-C1	= M1 + H - M1 - M2
-= H - M2
-The second computation is to keep the top of B2 where it is, i.e., at y = max(M1,M2). That means:
-
-max(M1,M2)	= M1 + C2 + M2	⇔
-C2	= max(M1,M2) - M1 - M2
-We assumed that max(M1,M2) < M1 + H, which implies
-
-C2 = max(M1,M2) - M1 - M2	< M1 + H - M1 - M2 = H - M2	⇒
-C2	< H - M2
-And, as C1 = H - M2, it follows that
-
+```js
+C2 = max(M1, M2) - M1 - M2 < M1 + H - M1 - M2 = H - M2	⇒
+C2 < H - M2
+```
+而，因为C1 = H - M2, 那么
+```js
 C2 < C1
-and hence
-
-C = max(C1,C2) = C1
-Example 2. An example of negative clearance is this situation, in which the clearance is -1em. (Assume none of the elements have borders or padding):
+```
+因此
+```js
+C = max(C1, C2) = C1
+```
+*例子2*。这是一个负间隙的例子，间隙是-1em。（假设元素都没有border或者padding）：
 
 ```html
 <p style="margin-bottom: 4em">
@@ -543,13 +563,14 @@ Example 2. An example of negative clearance is this situation, in which the clea
   Last paragraph.
 ```
 
-Explanation: Without the 'clear', the first and last paragraphs' margins would collapse and the last paragraph's top border edge would be flush with the top of the floating paragraph. But the 'clear' requires the top border edge to be below the float, i.e., 2em lower. This means that clearance must be introduced. Accordingly, the margins no longer collapse and the amount of clearance is set so that clearance + margin-top = 2em, i.e., clearance = 2em - margin-top = 2em - 3em = -1em.
+>解释：不使用“clear”，第一个和最后一个段落的margin将折叠而且最后一个段落的上边框边缘将被浮动段落冲刷。但“clear”要求上边框边缘在浮动元素的下面，例如，低2em。这意味着间隙必须引入。
+于是，margin不在折叠并且间隙的总和被设置以保证间隙+margin-top = 2em，就是，间隙 = 2em - margin-top = 2em - 3em = -1em。
 
-When the property is set on floating elements, it results in a modification of the rules for positioning the float. An extra constraint (#10) is added:
+当这个属性被设置到浮动元素时，它导致浮动定位规则的一个变更。一个额外的约束（#10）被添加进来：
 
-* The top outer edge of the float must be below the bottom outer edge of all earlier left-floating boxes (in the case of 'clear: left'), or all earlier right-floating boxes (in the case of 'clear: right'), or both ('clear: both').
+* 浮动的外顶部边缘必须在所有比它早的左浮盒子的外底部边缘的下方（“clear：left”的情况），或者所有比它早的右浮盒的下方（“clear：right”的情况），或者两中情况（“clear：both”）。
 
-Note. This property applied to all elements in CSS1. Implementations may therefore have supported this property on all elements. In CSS2 and CSS 2.1 the 'clear' property only applies to block-level elements. Therefore authors should only use this property on block-level elements. If an implementation does support clear on inline elements, rather than setting a clearance as explained above, the implementation should force a break and effectively insert one or more empty line boxes (or shifting the new line box downward as described in section 9.5) to move the top of the cleared inline's line box to below the respective floating box(es).
+>注意：这个属性在CSS1中可以应用到所有元素。 Implementations may therefore have supported this property on all elements。在CSS2和CSS2.1中，“clear”属性只能应用在块级元素中。因此作者应该只在块级元素中应用这个属性。如果一个实现支持在行内元素中使用clear，而不按照上面描述的设置一个间隙，这个实现应该强制一个断行并且有效地插入一个或者更多个空的line box（或者像在9.5节中描述的那样向下变动新的line box）用于移动设置了清除的行内的line box的顶部到相关的浮动元素下面。
 
 ## 9.6 绝对定位
 在绝对定位模型中，盒子遵照它的包含块精确的偏移。它被彻底的从正常流中移除（它不会对后面的兄弟产生影响）。一个绝对定位的盒子为正常流中的子节点建立一个新的包含块并且绝对地定位子孙节点。而且，一个绝对定位的元素的内容不会环绕任何其他盒子流动。它们会遮盖其他盒子的内容（或者被它们自己遮盖），取决于重叠盒子的层叠级别。
@@ -557,14 +578,13 @@ Note. This property applied to all elements in CSS1. Implementations may therefo
 本规范中与绝对定位元素（或者它的盒子）的相关的引用说明了元素的“position”属性有“absolute”和“fixed”两个值。
 
 ### 9.6.1 固定定位
+固定定位是绝对定位的一个子类。唯一的不同在于，对于一个固定定位的盒子，包含块被视窗建立。对于延展媒体（continuous media），当文档滚动的时候固定盒不会移动。从这方面看，它们跟固定背景图片类似。对于页媒体（page media），固定定位的盒将在每一页都重复。这对放置，实例，每个页面底部的签名是有益的。大于页面区域的固定定位的盒子会被裁剪。初始化包含盒中固定定位不可见的部分不会被打印。
 
-Fixed positioning is a subcategory of absolute positioning. The only difference is that for a fixed positioned box, the containing block is established by the viewport. For continuous media, fixed boxes do not move when the document is scrolled. In this respect, they are similar to fixed background images. For paged media, boxes with fixed positions are repeated on every page. This is useful for placing, for instance, a signature at the bottom of each page. Boxes with fixed position that are larger than the page area are clipped. Parts of the fixed position box that are not visible in the initial containing block will not print.
-
-Authors may use fixed positioning to create frame-like presentations. Consider the following frame layout:
+作者可以用固定定位创建一个框架-类似演示。考虑下面的框架布局：
 
 ![固定定位](http://www.w3.org/TR/CSS21/images/frame.png)
 
-This might be achieved with the following HTML document and style rules:
+这个可以通过下面的html和css规则实现：
 
 ```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
@@ -679,10 +699,9 @@ p    { display: block }
 span { display: inline }
 ```
 
-The final positions of boxes generated by the outer and inner elements vary in each example. In each illustration, the numbers to the left of the illustration indicate the normal flow position of the double-spaced (for clarity) lines.
+外部和内部的元素生成的盒子的最终位置在每个例子里是不同的。在每个插图中，插图左边的数字标明了双倍空间（为了明确起见）线的正常流的位置。
 
->Note. The diagrams in this section are illustrative and not to scale. They are meant to highlight the differences between the various positioning schemes in CSS 2.1, and are not intended to be reference renderings of the examples given.
-
+>注意：本节的图是用作说明的并且不能缩放。它们用于指出CSS2.1中不同的定位方案之间的不同，而不是所给例子的参考渲染结果。
 
 ### 9.8.1 正常流
 
