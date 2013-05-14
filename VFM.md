@@ -276,7 +276,7 @@ div.a8 { position: relative; direction: ltr; left: -1em; right: 5em }
 
 如果两个值都是“auto”，它们使用的值都是“0”。如果其中有一个是“auto”，它将变成另外一个的负值。如果两个都不是“auto”， “bottom”被忽略（例如，“bottom”所使用的值是“top”的值的负数）。
 
-> Note. Dynamic movement of relatively positioned boxes can produce animation effects in scripting environments (see also the 'visibility' property). Although relative positioning may be used as a form of superscripting and subscripting, the line height is not automatically adjusted to take the positioning into consideration. See the description of line height calculations for more information.
+> 注意：在脚本环境中，相对定位盒子的动态移动能产生动画效果 （见“visibility”属性）。相对定位可以用来产生上标和下标的效果, 行高并不会根据位置自动调整。更多信息可以查看行高的计算。
 
 相对定位的例子在本章正常流，浮动和绝对定位的比较中提供。
 
@@ -287,7 +287,7 @@ div.a8 { position: relative; direction: ltr; left: -1em; right: 5em }
 
 如果没有足够的水平空间容纳浮动元素，它会往下直到有合适的空间或者不再有浮动元素存在。
 
-Since a float is not in the flow, non-positioned block boxes created before and after the float box flow vertically as if the float did not exist. However, the current and subsequent line boxes created next to the float are shortened as necessary to make room for the margin box of the float.
+因为浮动元素不在流中，非定位块盒会在浮动盒的前后垂直创建流，就像浮动元素不存在一样。但是，当前和随后的line box创建的紧邻浮动元素的流必须被缩短以使得有控件容纳浮动元素的margin box。
 
 当存在一个垂直位置全部满足下面四个条件时，一个line box和一个浮动元素相邻：
 	
@@ -330,7 +330,7 @@ img.icon {
 }
 ```
 
-思考洗面的HTML源代码和样式表：
+思考下面的HTML源代码和样式表：
 
 ```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
@@ -355,6 +355,8 @@ IMG盒被浮动到左边。随后的内容被格式化到浮动元素的右边�
 
 如果文档是下面这样，格式化将会很精确的一致：
 
+>译注：这里应该指的是如果text内容只有一行的话，两个写法的布局精确的一致，当文本内容不是一行的话，请见example4.html和example5.html的展示。
+
 ```html
 <BODY>
   <P>Some sample text 
@@ -363,12 +365,13 @@ IMG盒被浮动到左边。随后的内容被格式化到浮动元素的右边�
 </BODY>
 ```
 because the content to the left of the float is displaced by the float and reflowed down its right side.
-
+因为浮动元素左边的内容沿着浮动元素显示并且从它的右边重新向下流动。
 As stated in section 8.3.1, the margins of floating boxes never collapse with margins of adjacent boxes. Thus, in the previous example, vertical margins do not collapse between the P box and the floated IMG box.
+就像8.3.1节描述的那样，浮动盒子的margin不会和相邻的盒子的margin折叠。也就是说，在前面的这个例子中，浮动的img盒子跟p盒子之间的margin不会折叠。
 
-The contents of floats are stacked as if floats generated new stacking contexts, except that any positioned elements and elements that actually create new stacking contexts take part in the float's parent stacking context. A float can overlap other boxes in the normal flow (e.g., when a normal flow box next to a float has negative margins). When this happens, floats are rendered in front of non-positioned in-flow blocks, but behind in-flow inlines.
+浮动元素的内容被堆积就像浮动元素生成了新的堆叠上下文（`stacking contexts`），除了那些定位和确实创建了堆叠上下文参与了浮动元素的福元素的堆叠上下文的元素。正常流中浮动元素能够覆盖其他盒（例如，当一个拥有负margin的正常流的盒子与一个浮动元素紧邻时）。当这种情况发生时，浮动元素被渲染在非定位的流内块的前面，但在流内的行内元素后面。
 
-Here is another illustration, showing what happens when a float overlaps borders of elements in the normal flow.
+这里有另外一个图例, 展现了正常流中一个浮动元素覆盖元素border的时候的情况。
 
 ![浮动](http://www.w3.org/TR/CSS21/images/float2p.png)
 
@@ -388,14 +391,14 @@ p{clear: left}
 两个段落都被设置了“clear：left”属性，这导致了第二个段落被“往下推”到浮动元素的下方——“空隙”被添加到它的上margin处以达到这个效果（见“clear”属性）。
 
 ### 9.5.1 定位浮动元素：“float”属性
-'float'
-Value:  	left | right | none | inherit
-Initial:  	none
-Applies to:  	all, but see 9.7
-Inherited:  	no
-Percentages:  	N/A
-Media:  	visual
-Computed value:  	as specified
+*'float'*
+>Value:  	left | right | none | inherit
+>Initial:  	none
+>Applies to:  	all, but see 9.7
+>Inherited:  	no
+>Percentages:  	N/A
+>Media:  	visual
+>Computed value:  	as specified
 This property specifies whether a box should float to the left, right, or not at all. It may be set for any element, but only applies to elements that generate boxes that are not absolutely positioned. The values of this property have the following meanings:
 
 left
