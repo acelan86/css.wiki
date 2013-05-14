@@ -57,7 +57,7 @@
 （并且假设div和p都有属性“display：block”），div看起来有行内内容跟块内容。为了把定义格式化变得简单，我们假设这里存在一个匿名块盒包围“some text”。
 
 ![匿名盒](http://www.w3.org/TR/CSS21/images/anon-block.png "图中展示了三个盒子，其中有一个时上文说到的匿名盒子")
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/anon-block-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/anon-block-desc.html)
 
 换句话说：如果一个块容器（盒）（就像上面div生成的那个）内部有一个块级盒（就像上面的P），那么我们强制它的内部必须只能有块级盒。
 
@@ -251,7 +251,7 @@ p元素生成一个块盒包含了5个行内盒，三个时匿名的：
 依赖p的宽度，盒子将按照下面的方式分配：
 
 ![匿名行内盒](http://www.w3.org/TR/CSS21/images/inline-layout.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/inline-layout-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/inline-layout-desc.html)
 
 * margin被插入在“emphasized”的前面和“words”的后面。
 * padding被插入在“emphasized”的前面，上面，下面和“words”的后面，上面和下面。虚线被渲染在每一个情况的三边上。
@@ -360,7 +360,7 @@ img.icon {
 IMG盒被浮动到左边。随后的内容被格式化到浮动元素的右边，从与浮动元素相同的行开始。由于浮动元素的存在，浮动右边的line box太短，但取得它们的“normal”宽度（P元素建立的包含块的宽度）在浮动后。这个文档可能被像下面那样格式：
 
 ![浮动](http://www.w3.org/TR/CSS21/images/floateg.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/floateg-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/floateg-desc.html)
 
 如果文档是下面这样，格式化将会很精确的一致：
 
@@ -382,7 +382,7 @@ IMG盒被浮动到左边。随后的内容被格式化到浮动元素的右边�
 这里有另外一个图例, 展现了正常流中一个浮动元素覆盖元素border的时候的情况。
 
 ![浮动](http://www.w3.org/TR/CSS21/images/float2p.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/float2p-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/float2p-desc.html)
 
 一个浮动的图片遮盖了和它重叠的块盒的边框。
 
@@ -396,7 +396,7 @@ p{clear: left}
 格式化结果看起来像这样：
 
 ![清除浮动](http://www.w3.org/TR/CSS21/images/floatclear.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/floatclear-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/floatclear-desc.html)
 
 两个段落都被设置了“clear：left”属性，这导致了第二个段落被“往下推”到浮动元素的下方——“空隙”被添加到它的上margin处以达到这个效果（见“clear”属性）。
 
@@ -588,7 +588,7 @@ C = max(C1, C2) = C1
 作者可以用固定定位创建一个框架-类似演示。考虑下面的框架布局：
 
 ![固定定位](http://www.w3.org/TR/CSS21/images/frame.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/frame-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/frame-desc.html)
 
 这个可以通过下面的html和css规则实现：
 
@@ -721,7 +721,7 @@ span { display: inline }
 p元素包含所有行内内容：匿名的行内文本和两个span元素。因此，所有的内容将在一个行内格式化上下文中布局，在一个由p元素创建的包含盒中，像下面这样：
 
 ![正常流](http://www.w3.org/TR/CSS21/images/flow-generic.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-generic-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-generic-desc.html)
 
 ### 9.8.2 相对定位
 
@@ -738,7 +738,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 注意outer后面的内容不受outer的相对定位的影响。
 
 ![相对定位](http://www.w3.org/TR/CSS21/images/flow-relative.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-relative-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-relative-desc.html)
 
 注意如果outer的偏移量是“-24px”，outer的文本和body的文本将重叠。
 
@@ -754,7 +754,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 文本正常的流动在inner盒的顶部，inner盒被拉出流并且浮动到右margin（它的“width”属性被明确的定义）。浮动元素右边的line boxes被缩短，文档中剩下的文本流入到它们里面。
 
 ![浮动盒](http://www.w3.org/TR/CSS21/images/flow-float.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-float-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-float-desc.html)
 
 为了显示“clear”属性的效果，我们给例子添加一个兄弟元素：
 
@@ -784,7 +784,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 导致inner盒浮动到右边并且文档中剩下的文本流入空出的空间中：
 
 ![浮动盒](http://www.w3.org/TR/CSS21/images/flow-clear.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-clear-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-clear-desc.html)
 
 但是，如果兄弟元素的“clear”属性被设置成“right”（就是，生成的兄弟盒不接受它右边的浮动盒的一个位置），兄弟内容开始流动到浮动元素的下面：
 
@@ -794,7 +794,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 ```
 
 ![浮动盒](http://www.w3.org/TR/CSS21/images/flow-clear2.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-clear2-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-clear2-desc.html)
 
 ### 9.8.4 绝对定位
 
@@ -813,7 +813,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 这些导致了outer盒的顶部被定位到和它的包含块相关的地方。这个包含块通过最近的已定位的祖先节点建立（或者，如果不存在，在我们的例子中，将使用初始化的包含块）。outer盒的上边在包含块下方“200px”处而左边距离包含块左边“200px”。outer的子节点正常流动相对它们的父节点正常流动。
 
 ![绝对定位](http://www.w3.org/TR/CSS21/images/flow-absolute.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-absolute-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-absolute-desc.html)
 
 下面的例子展示了一个相对定位盒中的绝对定位盒。尽管父亲outer节点没有确切的偏移，设置它的“position”属性为“relative”是为了让它的盒子可以作为定位的子孙节点的包含盒服务。因为outer盒子是一个被分割成多行的行内盒，所以第一个行内盒的顶部盒左边缘（在下面的图例中用细虚线描绘出来的那个地方）作为“top”和“left”的偏移的参考位置。
 
@@ -832,7 +832,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 结果如下：
 
 ![绝对定位](http://www.w3.org/TR/CSS21/images/flow-abs-rel.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-abs-rel-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-abs-rel-desc.html)
 
 如果我们不定位outer盒子：
 
@@ -849,7 +849,7 @@ inner的内容，作为outer的一个儿子，将立即在句子“of outer cont
 inner的包含块变成默认包含块（在我们的例子中）。下面的图例展示了这种情况下inner盒子将被建立在什么地方。
 
 ![float-static](http://www.w3.org/TR/CSS21/images/flow-static.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/flow-static-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/flow-static-desc.html)
 
 Relative and absolute positioning may be used to implement change bars, as shown in the following example. The following fragment:
 相对和绝对定位可能被用于实现change bars, 像下面的例子所示：
@@ -865,7 +865,7 @@ word.</P>
 结果如下：
 
 ![changebar](http://www.w3.org/TR/CSS21/images/changebar.png)
-[D]: http://www.w3.org/TR/CSS21/images/longdesc/changebar-desc.html
+[D](http://www.w3.org/TR/CSS21/images/longdesc/changebar-desc.html)
 
 首先，段落（它的包含块的边展现在图例中）正常流动。然后它以包含块的左边缘偏移“10px”（也就是，在偏移的预期内，一个“10px”的右margin被保留）。作为change bars的两个连字符“——”被从流中取出并且被定位在当前行（由于“top：auto”），距离它的包含块左边缘“-1em”（通过p建立在它的最终位置处）。结果就是change bar看起来像“浮动”到了当前行的左边。
 
