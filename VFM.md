@@ -699,28 +699,146 @@ p    { display: block }
 span { display: inline }
 ```
 
-外部和内部的元素生成的盒子的最终位置在每个例子里是不同的。在每个插图中，插图左边的数字标明了双倍空间（为了明确起见）线的正常流的位置。
+外部和内部的元素生成的盒子的最终位置在每个例子里是不同的。在每个插图中，插图左边的数字标明了双倍空间（为了准确标识）行的正常流的位置。
+
+>译注：这里的双倍空间行是由上面的line-height：200%产生的。
 
 >注意：本节的图是用作说明的并且不能缩放。它们用于指出CSS2.1中不同的定位方案之间的不同，而不是所给例子的参考渲染结果。
 
 ### 9.8.1 正常流
+Consider the following CSS declarations for outer and inner that do not alter the normal flow of boxes:
 
 
+#outer { color: red }
+#inner { color: blue }
+The P element contains all inline content: anonymous inline text and two SPAN elements. Therefore, all of the content will be laid out in an inline formatting context, within a containing block established by the P element, producing something like:
 
+![正常流](http://www.w3.org/TR/CSS21/images/flow-generic.png)
 
 ### 9.8.2 相对定位
 
+To see the effect of relative positioning, we specify:
 
+
+#outer { position: relative; top: -12px; color: red }
+#inner { position: relative; top: 12px; color: blue }
+Text flows normally up to the outer element. The outer text is then flowed into its normal flow position and dimensions at the end of line 1. Then, the inline boxes containing the text (distributed over three lines) are shifted as a unit by '-12px' (upwards).
+
+The contents of inner, as a child of outer, would normally flow immediately after the words "of outer contents" (on line 1.5). However, the inner contents are themselves offset relative to the outer contents by '12px' (downwards), back to their original position on line 2.
+
+Note that the content following outer is not affected by the relative positioning of outer.
+
+![相对定位](http://www.w3.org/TR/CSS21/images/flow-relative.png)
+
+Note also that had the offset of outer been '-24px', the text of outer and the body text would have overlapped.
 
 
 ### 9.8.3 浮动盒
+Now consider the effect of floating the inner element's text to the right by means of the following rules:
 
 
+#outer { color: red }
+#inner { float: right; width: 130px; color: blue }
+Text flows normally up to the inner box, which is pulled out of the flow and floated to the right margin (its 'width' has been assigned explicitly). Line boxes to the left of the float are shortened, and the document's remaining text flows into them.
+
+![浮动盒](http://www.w3.org/TR/CSS21/images/flow-float.png)
+
+To show the effect of the 'clear' property, we add a sibling element to the example:
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<HTML>
+  <HEAD>
+    <TITLE>Comparison of positioning schemes II</TITLE>
+  </HEAD>
+  <BODY>
+    <P>Beginning of body contents.
+      <SPAN id=outer> Start of outer contents.
+      <SPAN id=inner> Inner contents.</SPAN>
+      <SPAN id=sibling> Sibling contents.</SPAN>
+      End of outer contents.</SPAN>
+      End of body contents.
+    </P>
+  </BODY>
+</HTML>
+The following rules:
+
+
+#inner { float: right; width: 130px; color: blue }
+#sibling { color: red }
+cause the inner box to float to the right as before and the document's remaining text to flow into the vacated space:
+
+![浮动盒](http://www.w3.org/TR/CSS21/images/flow-clear.png)
+
+However, if the 'clear' property on the sibling element is set to 'right' (i.e., the generated sibling box will not accept a position next to floating boxes to its right), the sibling content begins to flow below the float:
+
+
+#inner { float: right; width: 130px; color: blue }
+#sibling { clear: right; color: red }
+
+![浮动盒](http://www.w3.org/TR/CSS21/images/flow-clear2.png)
 
 ### 9.8.4 绝对定位
 
 
+Finally, we consider the effect of absolute positioning. Consider the following CSS declarations for outer and inner:
 
+
+#outer { 
+    position: absolute; 
+    top: 200px; left: 200px; 
+    width: 200px; 
+    color: red;
+}
+#inner { color: blue }
+which cause the top of the outer box to be positioned with respect to its containing block. The containing block for a positioned box is established by the nearest positioned ancestor (or, if none exists, the initial containing block, as in our example). The top side of the outer box is '200px' below the top of the containing block and the left side is '200px' from the left side. The child box of outer is flowed normally with respect to its parent.
+
+![绝对定位](http://www.w3.org/TR/CSS21/images/flow-absolute.png)
+
+The following example shows an absolutely positioned box that is a child of a relatively positioned box. Although the parent outer box is not actually offset, setting its 'position' property to 'relative' means that its box may serve as the containing block for positioned descendants. Since the outer box is an inline box that is split across several lines, the first inline box's top and left edges (depicted by thick dashed lines in the illustration below) serve as references for 'top' and 'left' offsets.
+
+
+#outer { 
+  position: relative; 
+  color: red 
+}
+#inner { 
+  position: absolute; 
+  top: 200px; left: -100px; 
+  height: 130px; width: 130px; 
+  color: blue;
+}
+This results in something like the following:
+
+![绝对定位](http://www.w3.org/TR/CSS21/images/flow-abs-rel.png)
+
+If we do not position the outer box:
+
+
+#outer { color: red }
+#inner {
+  position: absolute; 
+  top: 200px; left: -100px; 
+  height: 130px; width: 130px; 
+  color: blue;
+}
+the containing block for inner becomes the initial containing block (in our example). The following illustration shows where the inner box would end up in this case.
+
+![float-static](http://www.w3.org/TR/CSS21/images/flow-static.png)
+
+Relative and absolute positioning may be used to implement change bars, as shown in the following example. The following fragment:
+
+
+<P style="position: relative; margin-right: 10px; left: 10px;">
+I used two red hyphens to serve as a change bar. They
+will "float" to the left of the line containing THIS
+<SPAN style="position: absolute; top: auto; left: -1em; color: red;">--</SPAN>
+word.</P>
+might result in something like:
+
+![changebar](http://www.w3.org/TR/CSS21/images/changebar.png)
+
+First, the paragraph (whose containing block sides are shown in the illustration) is flowed normally. Then it is offset '10px' from the left edge of the containing block (thus, a right margin of '10px' has been reserved in anticipation of the offset). The two hyphens acting as change bars are taken out of the flow and positioned at the current line (due to 'top: auto'), '-1em' from the left edge of its containing block (established by the P in its final position). The result is that the change bars seem to "float" to the left of the current line.
 
 ## 9.9 分层描述
 
