@@ -38,11 +38,17 @@
 >>When the viewport is smaller than the area of the canvas on which the document is rendered, the user agent should offer a scrolling mechanism. There is at most one viewport per canvas, but user agents may render to more than one canvas (i.e., provide different views of the same document).
 
 ### 9.1.2 包含块（containing blocks）
-在CSS2.1中，很多盒的位置和大小的计算与一个叫做“`包含块containing block`”的矩形盒子的边缘相关。通常，生成的盒子给它的子孙盒充当包含块的角色；我们说这个盒子为他的子孙“建立”了包含块。“盒子的包含块”的说法，意思是指“在这个盒子中存在的那个包含块”， 并不是说包含块是盒子生成的。
+在CSS2.1中，许多盒子的位置和大小都是对于一个叫做“`包含块containing block`”的矩形盒子的边缘来计算的。通常，生成的盒子给它的子孙盒充当包含块的角色；我们说一个盒子为他的子孙“建立”了包含块。而“盒子的包含块”这种说法，是指“这个盒子所在处的那个包含块”， 并不是指它生成的那个。
 
-每个盒子被赋予一个与它的包含块相关的位置，但不受包含块限制；它可以溢出。
+>>In CSS 2.1, many box positions and sizes are calculated with respect to the edges of a rectangular box called a containing block. In general, generated boxes act as containing blocks for descendant boxes; we say that a box "establishes" the containing block for its descendants. The phrase "a box's containing block" means "the containing block in which the box lives," not the one it generates.
 
-如何计算包含块尺寸的细节在下一个章节描述。
+每个盒子被赋予一个相关于它的包含块的位置，但不受这个包含块限制；它可以[溢出](http://www.w3.org/TR/CSS21/visufx.html#overflow)。
+
+>>Each box is given a position with respect to its containing block, but it is not confined by this containing block; it may overflow.
+
+如何计算包含块尺寸的[细节](http://www.w3.org/TR/CSS21/visudet.html#containing-block-details)在[下一个章节](http://www.w3.org/TR/CSS21/visudet.html)描述。
+
+>>The details of how a containing block's dimensions are calculated are described in the next chapter.
 
 ## 9.2 控制盒的产生
 接下来的段落描述可能在CSS2.1中生成的盒子的类型。盒子类型产生的影响，从某种程度上说，是指它在可视化格式模型中的行为。下面要描述的“display”属性，就可以指定一种盒子的类型。
