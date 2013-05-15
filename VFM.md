@@ -133,22 +133,42 @@ span{ display:block }
         </P>
     </BODY>
 ```
-P元素包含一个匿名文本片段（C1），后面跟随着一个块级元素，后面再跟随着另外一个匿名文本片段（C2）。最终的盒子将会是一个块盒展现再BODY中，它包含了一个包裹C1的匿名块盒，SPAN块盒盒另外一个包裹C2的匿名块盒。
+P元素包含一个匿名文本片段（C1），后面跟着一个块级元素，后面再跟着另外一个匿名文本片段（C2）。最终的盒子将会是一个体现在BODY中的块盒，它包含了一个包裹C1的匿名块盒，SPAN块盒和另外一个包裹C2的匿名块盒。
 
-匿名块盒的属性继承自包裹它的非匿名盒（例如，本小节"匿名块盒"标题下面的那个例子, DIV的那个）。非继承属性使用它们的初始化值。举个例子，匿名盒的`font`属性继承自DIV，但是`margin`是0.
+>>The P element contains a chunk (C1) of anonymous text followed by a block-level element followed by another chunk (C2) of anonymous text. The resulting boxes would be a block box representing the BODY, containing an anonymous block box around C1, the SPAN block box, and another anonymous block box around C2.
 
-在生成了匿名块盒的元素上设置的属性作用于这些匿名块盒与内容。例如，在上面的例子中，如果给P元素设置border，border将围在C1（结尾的线是开的）和C2（起始的线是开的）周围。<sup>1</sup>
+匿名块盒的属性继承自包裹它的非匿名盒（例如，本小节"匿名块盒"标题下面的那个例子, DIV的那个）。不可被继承的属性使用它们的默认值。举个例子，匿名盒的`font`属性继承自DIV，但是`margin`是0.
+
+>>The properties of anonymous boxes are inherited from the enclosing non-anonymous box (e.g., in the example just below the subsection heading "Anonymous block boxes", the one for DIV). Non-inherited properties have their initial value. For example, the font of the anonymous box is inherited from the DIV, but the margins will be 0.
+
+在引起匿名块盒生成的元素上设置的属性也作用于这些匿名块盒和它的内容。例如，在上面的例子中，如果给P元素设置border，border将围在C1（结尾的线是开的）和C2（起始的线是开的）周围。<sup>1</sup>
+
+>>Properties set on elements that cause anonymous block boxes to be generated still apply to the boxes and content of that element. For example, if a border had been set on the P element in the above example, the border would be drawn around C1 (open at the end of the line) and C2 (open at the start of the line).
 
 > 译注1：见example2.html的运行结果
 
-Some user agents have implemented borders on inlines containing blocks in other ways, e.g., by wrapping such nested blocks inside "anonymous line boxes" and thus drawing inline borders around such boxes. As CSS1 and CSS2 did not define this behavior, CSS1-only and CSS2-only user agents may implement this alternative model and still claim conformance to this part of CSS 2.1. This does not apply to UAs developed after this specification was released.
+有些用户代理用其他方法来实现行内包含块上的边框，例如, 通过包装嵌套在“匿名line box”中的盒子从而绘出这些盒子的内嵌边界。因为CSS1和CSS2没有定义这个行为，只适用于CSS1和只适用于CSS2的用户代理实现这种替代模型也声称符合CSS2.1的这部分说明。这并不适用于在这个规范发布后对用户代理的开发。
 
-当解决百分比值时匿名块盒将被忽略而使用下面的作为参考：最接近的非匿名祖先盒将被用来替代这个匿名块盒。例如，如果上面那个例子中，DIV的匿名块盒的儿子节点需要知道它的包含块的高度以用于解决百分比高度问题，那么它将使用DIV形成的那个包含块的高度，而不是匿名块盒的高度。
+>译注：这都是什么跟什么啊～～
+
+>>Some user agents have implemented borders on inlines containing blocks in other ways, e.g., by wrapping such nested blocks inside "anonymous line boxes" and thus drawing inline borders around such boxes. As CSS1 and CSS2 did not define this behavior, CSS1-only and CSS2-only user agents may implement this alternative model and still claim conformance to this part of CSS 2.1. This does not apply to UAs developed after this specification was released.
+
+当解决百分比值时匿名块盒将被忽略而使用下面的描述作为参考：最接近的非匿名祖先盒将被用来替代这个匿名块盒。例如，如果上面那个例子中，DIV的匿名块盒的儿子节点需要知道它的包含块的高度以用于解决百分比高度问题，那么它将使用DIV形成的那个包含块的高度，而不是匿名块盒的高度。
+
+>译注：这是什么跟什么啊～
+
+>>Anonymous block boxes are ignored when resolving percentage values that would refer to it: the closest non-anonymous ancestor box is used instead. For example, if the child of the anonymous block box inside the DIV above needs to know the height of its containing block to resolve a percentage height, then it will use the height of the containing block formed by the DIV, not of the anonymous block box.
 
 ### 9.2.2 行内级元素（inline-level elements）和行内盒（inline boxes）
 `行内级元素`是指源文档中不为内容生成新块的那些元素；内容被分配在多行（例如，一个段落中的强调部分，行内图片等等）。下面的“display”值将元素变成行内级：“inline”，“inline-table”，和“inline-block”。行内级元素生成行内级盒，这些盒处于一个行内格式化上下文中。
 
-`行内盒`是指它是行内级的并且它的内容处于它的包含行内格式化上下文中。一个“display”值为“inline”的‘non-replaced’元素生成一个行内盒。不是行内盒的行内级盒（例如replaced行内级元素，inline-block元素盒inline-table元素）被称为原子行内级盒因为它们以一个简单的不透明盒方式参与它们的行内格式化上下文。
+>>Inline-level elements are those elements of the source document that do not form new blocks of content; the content is distributed in lines (e.g., emphasized pieces of text within a paragraph, inline images, etc.). The following values of the 'display' property make an element inline-level: 'inline', 'inline-table', and 'inline-block'. Inline-level elements generate inline-level boxes, which are boxes that participate in an inline formatting context.
+
+`行内盒`是指它是行内级的并且它的内容处于它的包含行内格式化上下文中。一个“display”值为“inline”的‘non-replaced’元素生成一个行内盒。不是行内盒的行内级盒（例如replaced inline-level elements，inline-block element和inline-table elements）被称为原子行内级盒因为它们以一个简单的不透明盒方式参与它们的行内格式化上下文。
+
+>译注：这都是什么跟什么啊～
+
+>>An inline box is one that is both inline-level and whose contents participate in its containing inline formatting context. A non-replaced element with a 'display' value of 'inline' generates an inline box. Inline-level boxes that are not inline boxes (such as replaced inline-level elements, inline-block elements, and inline-table elements) are called atomic inline-level boxes because they participate in their inline formatting context as a single opaque box.
 
 ####　9.2.1.1 匿名行内盒（anonymous inline boxes）
 直接包含在一个块容器元素（不是一个行内元素）的文本必须被当作一个匿名行内元素。
