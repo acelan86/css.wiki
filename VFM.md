@@ -51,25 +51,39 @@
 >>The details of how a containing block's dimensions are calculated are described in the next chapter.
 
 ## 9.2 控制盒的产生
-接下来的段落描述可能在CSS2.1中生成的盒子的类型。盒子类型产生的影响，从某种程度上说，是指它在可视化格式模型中的行为。下面要描述的“display”属性，就可以指定一种盒子的类型。
+接下来的段落描述可能在CSS2.1中生成的盒子的类型。盒子类型产生的影响，从某种程度上说，是指它在可视化格式模型中的行为。下面要描述的“[display](http://www.w3.org/TR/CSS21/visuren.html#propdef-display)”属性，指定了盒子的类型。
+
+>>The following sections describe the types of boxes that may be generated in CSS 2.1. A box's type affects, in part, its behavior in the visual formatting model. The 'display' property, described below, specifies a box's type.
 
 ### 9.2.1 块级元素（block-level elements）和块盒（block boxes）
-`块级元素（block-level elements）`是指那些在源文档中以块方式来展现的元素（例如，段落）。下面的这些display属性的值让一个元素成为块级元素：“block”，“list-item”和“table”。
+`块级元素（block-level elements）`是指那些在源文档中以块方式来格式化展现的元素（例如，段落）。下面的这些[display](http://www.w3.org/TR/CSS21/visuren.html#propdef-display)属性的值使一个元素成为块级元素：“block”，“list-item”和“table”。
 
-`块级盒（block-level boxes）`是指那些作用在一个`块格式化上下文`中的盒。每个块级元素生成一个主要块级盒，这个块级盒包含了块级元素的子孙盒以及它们生成的内容，并且同时参与了所有的定位方案。除了主要块级盒外，有些块级元素还可能会生成额外的盒子：比如“list-item”元素。这些额外的盒子与主要块级盒有同样的行为。
+>>Block-level elements are those elements of the source document that are formatted visually as blocks (e.g., paragraphs). The following values of the 'display' property make an element block-level: 'block', 'list-item', and 'table'.
 
-除了table盒之外，其他的盒将在下面的章节进行描述，而抛开元素来说，一个块级盒也是一个块容器(盒)（block container box）。一个块容器(盒)只能包含块级盒或者建立一个只能包含行内盒的`行内格式化上下文`<sup>1</sup>。不是所有的块容器(盒)都是块级盒：[non-replaced]行内盒和[non-relaced]table cell是块容器(盒)但不是块级盒<sup>2</sup>。同时是块容器的块级盒称为`块盒`。
+`块级盒（block-level boxes）`是指那些作用在一个[块格式化上下文](http://www.w3.org/TR/CSS21/visuren.html#block-formatting)中的盒。每个块级元素生成一个主要块级盒，这个块级盒包含了块级元素的子孙盒以及生成的内容，并且同时参与了所有的定位方案。除了主要块级盒外，有些块级元素还可能会生成额外的盒子：比如“list-item”元素。这些额外的盒子的位置与主要块级盒相关。
+
+>>Block-level boxes are boxes that participate in a block formatting context. Each block-level element generates a principal block-level box that contains descendant boxes and generated content and is also the box involved in any positioning scheme. Some block-level elements may generate additional boxes in addition to the principal box: 'list-item' elements. These additional boxes are placed with respect to the principal box.
+
+除了table盒之外，其他的盒将在下面的章节进行描述，而抛开元素来说，一个块级盒也是一个块容器(盒)（block container box）。一个块容器(盒)只能包含块级盒或者建立一个只能包含行内盒的`行内格式化上下文`<sup>1</sup>。不是所有的块容器(盒)都是块级盒：non-replaced inline boxes和non-relaced table cell是块容器(盒)但不是块级盒<sup>2</sup>。同时是块容器的块级盒称为`块盒`。
+
+>>Except for table boxes, which are described in a later chapter, and replaced elements, a block-level box is also a block container box. A block container box either contains only block-level boxes or establishes an inline formatting context and thus contains only inline-level boxes. Not all block container boxes are block-level boxes: non-replaced inline blocks and non-replaced table cells are block containers but not block-level boxes. Block-level boxes that are also block containers are called block boxes.
 
 > 译注1：这里定义了块容器只能包含块级盒，或者建立行内格式化上下文，两者不能同时存在，也就是下面讲到的为什么需要匿名盒的概念，用来保证不会同时存在包含块级盒和行内盒。
 
-> 译注2：这里的意思应该是拥有inline-block属性的盒子和拥有table-cell的盒子它们是一个块容器（盒）并且是一个行内级盒，它的内部按照块容器布局，外部按照行内方式布局。
+> 译注2：non-replaced inline boxe和non-replaced table cell是啥东西?
 
 “块级盒block-level box”, “块容器(盒)block container box ”，“块盒block box”这三个术语有时候被明确的简写成”块block”<sup>1</sup>。
+
+>>The three terms "block-level box," "block container box," and "block box" are sometimes abbreviated as "block" where unambiguous.
 
 > 译注1：如果没有元素的概念，假设所有元素都是盒，那么块级盒也是块容器，那么这个块级盒就也称为块盒，三者的包含关系像这样[块容器，[块级盒（块盒）]]
 
 #### 9.2.1.1 匿名块盒（anonymous block boxes）
+
 文档中这样的代码：
+
+>>In a document like this:
+
 ```html
 <div>
     some text
@@ -78,12 +92,19 @@
 ```
 （并且假设div和p都有属性“display：block”），div看起来有行内内容跟块内容。为了把定义格式化变得简单，我们假设这里存在一个匿名块盒包围“some text”。
 
-![匿名盒](http://www.w3.org/TR/CSS21/images/anon-block.png "图中展示了三个盒子，其中有一个时上文说到的匿名盒子")
+>>(and assuming the DIV and the P both have 'display: block'), the DIV appears to have both inline content and block content. To make it easier to define the formatting, we assume that there is an anonymous block box around "Some text".
+
+![匿名盒](http://www.w3.org/TR/CSS21/images/anon-block.png)
 [D](http://www.w3.org/TR/CSS21/images/longdesc/anon-block-desc.html)
+图中展示了三个盒子，其中有一个时上文说到的匿名盒子
 
 换句话说：如果一个块容器（盒）（就像上面div生成的那个）内部有一个块级盒（就像上面的P），那么我们强制它的内部必须只能有块级盒。
 
+>>In other words: if a block container box (such as that generated for the DIV above) has a block-level box inside it (such as the P above), then we force it to have only block-level boxes inside it.
+
 当一个行内盒包含一个流内的块级盒时，该行内盒（和与它在同一个line box的它的行内祖先）将折断环绕这个块级盒（和任何连续的或者被重复的空白和/或流外元素分开的块级兄弟结点），将行内盒分隔成两个盒子（即使盒子这两个盒子有一边是空的），每一边都是一个块级盒<sup>1</sup>。在分割处前后的所有line box都被匿名块盒围住，而行内盒中的块级盒变成这些匿名块盒的兄弟节点。当这样一个行内盒被相对定位方式影响时，最终任何的变化都会影响包含在这个行内盒中的块级盒。
+
+>>When an inline box contains an in-flow block-level box, the inline box (and its inline ancestors within the same line box) are broken around the block-level box (and any block-level siblings that are consecutive or separated only by collapsible whitespace and/or out-of-flow elements), splitting the inline box into two boxes (even if either side is empty), one on each side of the block-level box(es). The line boxes before the break and after the break are enclosed in anonymous block boxes, and the block-level box becomes a sibling of those anonymous boxes. When such an inline box is affected by relative positioning, any resulting translation also affects the block-level box contained in the inline box.
 
 > 译注1：这里怎么理解？
 
