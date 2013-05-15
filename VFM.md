@@ -70,7 +70,7 @@
 
 > 译注1：这里定义了块容器只能包含块级盒，或者建立行内格式化上下文，两者不能同时存在，也就是下面讲到的为什么需要匿名盒的概念，用来保证不会同时存在包含块级盒和行内盒。
 
-> 译注2：non-replaced inline boxe和non-replaced table cell是啥东西?
+> 译注2：non-replaced inline boxe和non-replaced table cell是啥东西? 这里有一些描述[what-is-replaced-inline-element](http://stackoverflow.com/questions/12468176/what-is-a-non-replaced-inline-element)。
 
 “块级盒block-level box”, “块容器(盒)block container box ”，“块盒block box”这三个术语有时候被明确的简写成”块block”<sup>1</sup>。
 
@@ -102,18 +102,24 @@
 
 >>In other words: if a block container box (such as that generated for the DIV above) has a block-level box inside it (such as the P above), then we force it to have only block-level boxes inside it.
 
-当一个行内盒包含一个流内的块级盒时，该行内盒（和与它在同一个line box的它的行内祖先）将折断环绕这个块级盒（和任何连续的或者被重复的空白和/或流外元素分开的块级兄弟结点），将行内盒分隔成两个盒子（即使盒子这两个盒子有一边是空的），每一边都是一个块级盒<sup>1</sup>。在分割处前后的所有line box都被匿名块盒围住，而行内盒中的块级盒变成这些匿名块盒的兄弟节点。当这样一个行内盒被相对定位方式影响时，最终任何的变化都会影响包含在这个行内盒中的块级盒。
+当一个行内盒包含一个流内的块级盒时，该行内盒（还有与它在同一个line box的它的行内祖先<sup>1</sup>）将在这个块级盒（还有任何连续的或者只被重复的空白和/或流外元素分开的块级兄弟结点））的周围被折断，被分割成两个盒子（即使分割后的两个盒子有一边是空的），每一边都是一个块级盒<sup>1</sup>。在折断位置前后的所有line box都被匿名块盒围住，而行内盒中的那个块级盒变成这些匿名块盒的兄弟节点。当这样一个行内盒被相对定位方式影响时，最终任何的变化都会影响包含在这个行内盒中的块级盒。
+
+>译注1：这里需要读读下面的什么叫line box，什么叫在同一个line box。
 
 >>When an inline box contains an in-flow block-level box, the inline box (and its inline ancestors within the same line box) are broken around the block-level box (and any block-level siblings that are consecutive or separated only by collapsible whitespace and/or out-of-flow elements), splitting the inline box into two boxes (even if either side is empty), one on each side of the block-level box(es). The line boxes before the break and after the break are enclosed in anonymous block boxes, and the block-level box becomes a sibling of those anonymous boxes. When such an inline box is affected by relative positioning, any resulting translation also affects the block-level box contained in the inline box.
 
-> 译注1：这里怎么理解？
-
 下面展示的例子应用了这个模型：
+
+>>This model would apply in the following example if the following rules:
+
 ```css
 p{ display: inline }
 span{ display:block }
 ```
 使用上面css的文档如下：
+
+>>were used with this HTML document:
+
 ```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
     <HEAD>
