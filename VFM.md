@@ -51,16 +51,16 @@
 >>The details of how a containing block's dimensions are calculated are described in the next chapter.
 
 ## 9.2 控制盒的产生
-接下来的段落描述可能在CSS2.1中生成的盒子的类型。盒子类型产生的影响，从某种程度上说，是指它在可视化格式模型中的行为。下面要描述的“[display](#924-display)”属性，指定了盒子的类型。
+接下来的段落描述可能在CSS2.1中生成的盒子的类型。盒子类型产生的影响，从某种程度上说，是指它在可视化格式模型中的行为。下面要描述的“[display](https://github.com/acelan86/css/wiki/VFM#924-display)”属性，指定了盒子的类型。
 
 >>The following sections describe the types of boxes that may be generated in CSS 2.1. A box's type affects, in part, its behavior in the visual formatting model. The 'display' property, described below, specifies a box's type.
 
 ### 9.2.1 块级元素（block-level elements）和块盒（block boxes）
-`块级元素（block-level elements）`是指那些在源文档中以块方式来格式化展现的元素（例如，段落）。下面的这些[display](#924-display)属性的值使一个元素成为块级元素：“block”，“list-item”和“table”。
+`块级元素（block-level elements）`是指那些在源文档中以块方式来格式化展现的元素（例如，段落）。下面的这些[display](https://github.com/acelan86/css/wiki/VFM#924-display)属性的值使一个元素成为块级元素：“block”，“list-item”和“table”。
 
 >>Block-level elements are those elements of the source document that are formatted visually as blocks (e.g., paragraphs). The following values of the 'display' property make an element block-level: 'block', 'list-item', and 'table'.
 
-`块级盒（block-level boxes）`是指那些作用在一个[块格式化上下文](#941-block-formatting-context)中的盒。每个块级元素生成一个主要块级盒，这个块级盒包含了块级元素的子孙盒以及生成的内容，并且同时参与了所有的定位方案。除了主要块级盒外，有些块级元素还可能会生成额外的盒子：比如“list-item”元素。这些额外的盒子的位置与主要块级盒相关。
+`块级盒（block-level boxes）`是指那些作用在一个[块格式化上下文](https://github.com/acelan86/css/wiki/VFM#941-block-formatting-context)中的盒。每个块级元素生成一个主要块级盒，这个块级盒包含了块级元素的子孙盒以及生成的内容，并且同时参与了所有的定位方案。除了主要块级盒外，有些块级元素还可能会生成额外的盒子：比如“list-item”元素。这些额外的盒子的位置与主要块级盒相关。
 
 >>Block-level boxes are boxes that participate in a block formatting context. Each block-level element generates a principal block-level box that contains descendant boxes and generated content and is also the box involved in any positioning scheme. Some block-level elements may generate additional boxes in addition to the principal box: 'list-item' elements. These additional boxes are placed with respect to the principal box.
 
