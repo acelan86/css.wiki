@@ -1,25 +1,41 @@
 9 可视化格式模型
 ===
 ## 9.1 可视化格式模型介绍
-本章和下章描述可视化格式模型：用户代理为视觉媒体处理文档树的方式。
+本章和下章描述可视化格式模型：用户代理为视觉[媒体](http://www.w3.org/TR/CSS21/media.html)处理[文档树](http://www.w3.org/TR/CSS21/conform.html#doctree)的方式。
 
-在可视化格式模型中，文档树中的每一个元素按照盒模型生成0个或多个盒。这些盒的布局由以下定义决定：
+>>This chapter and the next describe the visual formatting model: how user agents process the [document tree](http://www.w3.org/TR/CSS21/conform.html#doctree) for visual [media](http://www.w3.org/TR/CSS21/media.html).
+
+在可视化格式模型中，文档树中的每一个元素依据盒模型的结构生成0个或多个盒。这些盒的布局由以下内容决定：
+
+>>In the visual formatting model, each element in the document tree generates zero or more boxes according to the box model. The layout of these boxes is governed by:
 
 * 盒子的尺寸和类型
 * 定位方案（正常流，浮动和绝对定位）
 * 文档树中的元素之间的关系
-* 外部信息（例如，视窗大小，图片元素的本身尺寸等）
+* 外部信息（例如，视窗大小，图片元素的内在尺寸等）
 
-本章和下章定义的属性应用于`页面媒体`和`延伸媒体`，然而，在页面媒体中，margin属性有不同的意义（详见页面模型）。
+>>* box dimensions and type.
+* positioning scheme (normal flow, float, and absolute positioning).
+* relationships between elements in the document tree.
+* external information (e.g., viewport size, intrinsic dimensions of images, etc.).
 
-可视化格式模型没有明确说明格式模型的所有特征（例如，它没有明确letter-spacing算法）。因此，用户代理对这些规范没有覆盖到的格式化问题可能有不同的实现。
+本章和下章定义的属性应用于[页面媒体](http://www.w3.org/TR/CSS21/media.html#paged-media-group)和[延展媒体](http://www.w3.org/TR/CSS21/media.html#continuous-media-group)，然而，在页面媒体中，margin属性有不同的意义（详见[页面模型](http://www.w3.org/TR/CSS21/page.html#page-margins)）。
 
+>>The properties defined in this chapter and the next apply to both continuous media and paged media. However, the meanings of the margin properties vary when applied to paged media (see the page model for details).
+
+可视化格式模型没有明确说明格式模型的所有特征（例如，它没有明确letter-spacing算法）。因此，[一致性用户代理](http://www.w3.org/TR/CSS21/conform.html#conformance)对这些规范没有覆盖到的格式化问题可能会有不同的实现。
+
+>>The visual formatting model does not specify all aspects of formatting (e.g., it does not specify a letter-spacing algorithm). Conforming user agents may behave differently for those formatting issues not covered by this specification.
 
 ### 9.1.1 视窗
 
-延展媒体的用户代理通常提供一个视窗（屏幕上一个窗口或者其他显示区域）供用户查阅文档。当视窗大小改变的时候用户代理会改变文档布局（见初始化包含块）。
+[延展媒体](http://www.w3.org/TR/CSS21/media.html#continuous-media-group)的用户代理通常提供一个视窗（屏幕上一个窗口或者其他显示区域）供用户查阅文档。当视窗大小改变的时候用户代理会改变文档布局（见[默认包含块](http://www.w3.org/TR/CSS21/visudet.html#containing-block-details)）。
 
-当视窗比文档渲染出来的画布区域小时，用户代理应该提供一个滚动机制。每个画布至少应该有一个视窗，但用户代理可以渲染出多个画布（例如：给同一个文档提供不同的展现）。
+>>User agents for continuous media generally offer users a viewport (a window or other viewing area on the screen) through which users consult a document. User agents may change the document's layout when the viewport is resized (see the initial containing block).
+
+当视窗比文档渲染出来的画布区域小时，用户代理应该提供一个滚动机制。每个[画布](http://www.w3.org/TR/CSS21/intro.html#canvas)至少应该有一个视窗，但用户代理可以渲染出多个画布（例如：给同一个文档提供不同的展现）。
+
+>>When the viewport is smaller than the area of the canvas on which the document is rendered, the user agent should offer a scrolling mechanism. There is at most one viewport per canvas, but user agents may render to more than one canvas (i.e., provide different views of the same document).
 
 ### 9.1.2 包含块（containing blocks）
 在CSS2.1中，很多盒的位置和大小的计算与一个叫做“`包含块containing block`”的矩形盒子的边缘相关。通常，生成的盒子给它的子孙盒充当包含块的角色；我们说这个盒子为他的子孙“建立”了包含块。“盒子的包含块”的说法，意思是指“在这个盒子中存在的那个包含块”， 并不是说包含块是盒子生成的。
